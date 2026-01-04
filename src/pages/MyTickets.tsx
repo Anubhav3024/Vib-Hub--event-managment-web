@@ -54,9 +54,13 @@ const MyTickets = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-center py-16"
+              className="text-center py-16 rounded-xl"
+              style={{
+                background: 'rgba(45, 84, 94, 0.4)',
+                backdropFilter: 'blur(12px)',
+              }}
             >
-              <div className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center mx-auto mb-4">
+              <div className="w-20 h-20 rounded-full bg-secondary/50 flex items-center justify-center mx-auto mb-4">
                 <TicketIcon className="w-10 h-10 text-muted-foreground" />
               </div>
               <h3 className="text-xl font-semibold text-foreground mb-2">No tickets yet</h3>
@@ -79,7 +83,11 @@ const MyTickets = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-card rounded-2xl border border-border/50 overflow-hidden"
+                    className="rounded-xl border border-border/30 overflow-hidden"
+                    style={{
+                      background: 'rgba(45, 84, 94, 0.4)',
+                      backdropFilter: 'blur(12px)',
+                    }}
                   >
                     <div className="flex flex-col md:flex-row">
                       {/* Event Image */}
@@ -139,7 +147,7 @@ const MyTickets = () => {
                           </div>
 
                           {/* QR Code */}
-                          <div className="bg-secondary p-4 rounded-xl text-center">
+                          <div className="bg-secondary/50 p-4 rounded-xl text-center">
                             <QRCodeSVG
                               value={ticket.qrCode}
                               size={120}

@@ -50,14 +50,20 @@ const Events = () => {
             className="mb-8"
           >
             {/* Search Bar */}
-            <div className="relative max-w-xl mx-auto mb-6">
+            <div 
+              className="relative max-w-xl mx-auto mb-6 rounded-xl p-1"
+              style={{
+                background: 'rgba(45, 84, 94, 0.4)',
+                backdropFilter: 'blur(12px)',
+              }}
+            >
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input
                 type="text"
                 placeholder="Search events, venues..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 h-12 bg-card border-border/50 text-foreground placeholder:text-muted-foreground"
+                className="pl-12 h-12 bg-transparent border-0 text-foreground placeholder:text-muted-foreground focus-visible:ring-0"
               />
             </div>
 
@@ -100,9 +106,13 @@ const Events = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-center py-16"
+              className="text-center py-16 rounded-xl"
+              style={{
+                background: 'rgba(45, 84, 94, 0.4)',
+                backdropFilter: 'blur(12px)',
+              }}
             >
-              <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-full bg-secondary/50 flex items-center justify-center mx-auto mb-4">
                 <Search className="w-8 h-8 text-muted-foreground" />
               </div>
               <h3 className="text-xl font-semibold text-foreground mb-2">No events found</h3>
