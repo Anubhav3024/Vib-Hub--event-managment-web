@@ -43,9 +43,9 @@ const HeroSection = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-6"
           >
-            <span className="text-foreground">Create & Discover</span>
+            <span className="text-foreground">Book the vibe.</span>
             <br />
-            <span className="text-gradient-primary">Unforgettable Events</span>
+            <span className="text-gradient-primary">Host the moment.</span>
           </motion.h1>
 
           {/* Subheadline */}
