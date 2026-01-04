@@ -5,7 +5,7 @@ import { useEvents } from '@/context/EventContext';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import CloudinaryUpload from '@/components/upload/CloudinaryUpload';
+import GalleryUpload from '@/components/upload/GalleryUpload';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowLeft, Calendar, MapPin, DollarSign, Users, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, Calendar, MapPin, DollarSign, Users, Images } from 'lucide-react';
 
 const CreateEvent = () => {
   const navigate = useNavigate();
@@ -36,6 +36,7 @@ const CreateEvent = () => {
     price: '',
     capacity: '',
     image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80',
+    gallery: [] as string[],
     category: '',
   });
 
@@ -59,7 +60,15 @@ const CreateEvent = () => {
     }
 
     addEvent({
-      ...formData,
+      title: formData.title,
+      description: formData.description,
+      date: formData.date,
+      time: formData.time,
+      venue: formData.venue,
+      address: formData.address,
+      image: formData.gallery[0] || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80',
+      gallery: formData.gallery,
+      category: formData.category,
       price: parseFloat(formData.price),
       capacity: parseInt(formData.capacity),
       organizer: user.name,
@@ -73,7 +82,7 @@ const CreateEvent = () => {
     navigate('/dashboard');
   };
 
-  const handleChange = (field: string, value: string) => {
+  const handleChange = (field: string, value: string | string[]) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -161,12 +170,13 @@ const CreateEvent = () => {
 
                 <div>
                   <Label className="text-foreground flex items-center gap-2 mb-3">
-                    <ImageIcon className="w-4 h-4" />
-                    Cover Image
+                    <Images className="w-4 h-4" />
+                    Event Gallery
                   </Label>
-                  <CloudinaryUpload
-                    currentImage={formData.image}
-                    onUploadSuccess={(url) => handleChange('image', url || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80')}
+                  <GalleryUpload
+                    images={formData.gallery}
+                    onImagesChange={(urls) => handleChange('gallery', urls)}
+                    maxImages={6}
                   />
                 </div>
               </div>
