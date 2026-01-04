@@ -74,7 +74,10 @@ const Navbar = () => {
           <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center">
             <Calendar className="w-5 h-5 text-primary-foreground" />
           </div>
-          <span className="text-xl font-display font-bold text-foreground">EventHub</span>
+          <span className="text-xl font-display font-bold">
+            <span className="text-white">Event</span>
+            <span className="text-primary">Hub</span>
+          </span>
           {isAuthenticated && (
             <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary font-medium">
               {isOrganizer ? 'Organizer' : 'Attendee'}
