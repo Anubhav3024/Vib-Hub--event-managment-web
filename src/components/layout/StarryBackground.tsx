@@ -80,22 +80,51 @@ const StarryBackground = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0">
-      {/* Night blue left side with stars */}
-      <div className="absolute inset-y-0 left-0 w-1/2 lg:w-[55%]" style={{ background: 'linear-gradient(135deg, #12343b 0%, #2d545e 100%)' }}>
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      {/* Night blue background with stars */}
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, #12343b 0%, #2d545e 100%)' }}>
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
       </div>
       
-      {/* Sand tan right side */}
-      <div className="absolute inset-y-0 right-0 w-1/2 lg:w-[45%]" style={{ background: 'linear-gradient(135deg, #e1b382 0%, #c89666 100%)' }} />
-      
-      {/* Diagonal blend overlay */}
-      <div 
-        className="absolute inset-0"
-        style={{
-          background: 'linear-gradient(115deg, transparent 45%, rgba(225, 179, 130, 0.1) 50%, transparent 55%)',
-        }}
-      />
+      {/* Curved wave divider with sand tan */}
+      <svg 
+        className="absolute inset-0 w-full h-full" 
+        viewBox="0 0 100 100" 
+        preserveAspectRatio="none"
+        style={{ transform: 'scaleX(-1)' }}
+      >
+        <defs>
+          <linearGradient id="sandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#e1b382" />
+            <stop offset="100%" stopColor="#c89666" />
+          </linearGradient>
+        </defs>
+        <path 
+          d="M100,0 L100,100 L0,100 L0,85 
+             C10,80 20,70 30,65 
+             C45,58 55,55 60,45 
+             C65,35 68,25 72,18 
+             C78,8 85,2 100,0 Z" 
+          fill="url(#sandGradient)"
+        />
+      </svg>
+
+      {/* Additional decorative wave */}
+      <svg 
+        className="absolute inset-0 w-full h-full opacity-30" 
+        viewBox="0 0 100 100" 
+        preserveAspectRatio="none"
+        style={{ transform: 'scaleX(-1)' }}
+      >
+        <path 
+          d="M100,0 L100,100 L0,100 L0,88 
+             C15,82 25,72 35,68 
+             C50,62 58,58 63,48 
+             C68,38 72,28 76,20 
+             C82,10 90,4 100,0 Z" 
+          fill="rgba(225, 179, 130, 0.3)"
+        />
+      </svg>
     </div>
   );
 };
