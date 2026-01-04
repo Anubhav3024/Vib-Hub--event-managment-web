@@ -53,17 +53,18 @@ const Register = () => {
         >
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center">
-              <Calendar className="w-5 h-5 text-primary-foreground" />
-            </div>
-            <span className="text-xl font-display font-bold text-foreground">EventHub</span>
+            <img src="/logo.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
+            <span className="text-xl font-display font-bold">
+              <span className="text-white">Vibe </span>
+              <span className="text-primary">Hub</span>
+            </span>
           </Link>
 
           <h1 className="text-3xl font-display font-bold text-foreground mb-2">
             Create an account
           </h1>
           <p className="text-muted-foreground mb-8">
-            Join EventHub and start your journey
+            Join Vibe Hub and start your journey
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-6">
