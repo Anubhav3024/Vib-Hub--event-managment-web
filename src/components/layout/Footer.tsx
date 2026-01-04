@@ -45,7 +45,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <img src="/favicon.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
+              <img src="/logo.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
               <span className="text-xl font-display font-bold">
                 <span className="text-white">Vibe </span>
                 <span className="text-primary">Hub</span>

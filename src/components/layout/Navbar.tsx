@@ -71,7 +71,7 @@ const Navbar = () => {
     >
       <nav className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link to={homeLink} className="flex items-center gap-2">
-          <img src="/favicon.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
+          <img src="/logo.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
           <span className="text-xl font-display font-bold">
             <span className="text-white">Vibe </span>
             <span className="text-primary">Hub</span>
