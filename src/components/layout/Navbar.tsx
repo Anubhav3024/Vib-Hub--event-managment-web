@@ -82,20 +82,22 @@ const Navbar = () => {
           )}
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                location.pathname === link.href ? 'text-primary' : 'text-muted-foreground'
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
+        {/* Desktop Navigation - only show for authenticated users */}
+        {isAuthenticated && (
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                to={link.href}
+                className={`text-sm font-medium transition-colors hover:text-primary ${
+                  location.pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        )}
 
         {/* Desktop Auth */}
         <div className="hidden md:flex items-center gap-3">
@@ -134,9 +136,17 @@ const Navbar = () => {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button variant="gradient" size="sm" asChild>
-              <Link to="/attendee-login">Sign In</Link>
-            </Button>
+            <>
+              <Link
+                to="/about"
+                className="text-sm font-medium transition-colors hover:text-primary text-muted-foreground"
+              >
+                About
+              </Link>
+              <Button variant="gradient" size="sm" asChild>
+                <Link to="/attendee-login">Sign In</Link>
+              </Button>
+            </>
           )}
         </div>
 
