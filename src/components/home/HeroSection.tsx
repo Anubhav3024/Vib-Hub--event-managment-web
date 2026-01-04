@@ -41,12 +41,21 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-6"
+            className="text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-4"
           >
-            <span className="text-foreground">Book the vibe.</span>
-            <br />
-            <span className="text-gradient-primary">Host the moment.</span>
+            <span className="text-foreground">Welcome to </span>
+            <span className="text-gradient-primary">Vibe Hub</span>
           </motion.h1>
+
+          {/* Secondary Tagline */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="text-2xl md:text-3xl font-display font-semibold text-primary mb-6"
+          >
+            Feel the Fun ✨
+          </motion.p>
 
           {/* Subheadline */}
           <motion.p
@@ -55,7 +64,7 @@ const HeroSection = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
           >
-            The ultimate platform for event ticketing. Seamlessly create, manage, and sell tickets 
+            Book the vibe. Host the moment. Seamlessly create, manage, and sell tickets 
             with powerful analytics and QR-based check-in.
           </motion.p>
 
