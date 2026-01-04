@@ -124,10 +124,10 @@ const Navbar = () => {
           ) : (
             <>
               <Button variant="ghost" size="sm" asChild>
-                <Link to="/attendee-login">Explore Events</Link>
+                <Link to="/attendee-login">Sign In</Link>
               </Button>
               <Button variant="gradient" size="sm" asChild>
-                <Link to="/organizer-login">Host Events</Link>
+                <Link to="/attendee-login">Book Events</Link>
               </Button>
             </>
           )}
@@ -196,10 +196,10 @@ const Navbar = () => {
             ) : (
               <div className="flex flex-col gap-2">
                 <Button variant="ghost" size="sm" asChild className="justify-start">
-                  <Link to="/attendee-login" onClick={() => setMobileMenuOpen(false)}>Explore Events</Link>
+                  <Link to="/attendee-login" onClick={() => setMobileMenuOpen(false)}>Sign In</Link>
                 </Button>
                 <Button variant="gradient" size="sm" asChild className="justify-start">
-                  <Link to="/organizer-login" onClick={() => setMobileMenuOpen(false)}>Host Events</Link>
+                  <Link to="/attendee-login" onClick={() => setMobileMenuOpen(false)}>Book Events</Link>
                 </Button>
               </div>
             )}
