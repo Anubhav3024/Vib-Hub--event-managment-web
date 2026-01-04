@@ -15,7 +15,12 @@ const MyTickets = () => {
   const navigate = useNavigate();
 
   if (!isAuthenticated) {
-    navigate('/login');
+    navigate('/attendee-login');
+    return null;
+  }
+
+  if (user?.role !== 'attendee') {
+    navigate('/dashboard');
     return null;
   }
 

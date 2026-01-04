@@ -18,11 +18,25 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isOrganizer = user?.role === 'organizer';
+  const isAttendee = user?.role === 'attendee';
 
-  const navLinks = [
-    { href: '/events', label: 'Events' },
-    { href: '/about', label: 'About' },
-  ];
+  // Role-specific navigation links
+  const navLinks = isAuthenticated
+    ? isOrganizer
+      ? [
+          { href: '/dashboard', label: 'Dashboard' },
+          { href: '/create-event', label: 'Create Event' },
+          { href: '/about', label: 'About' },
+        ]
+      : [
+          { href: '/events', label: 'Events' },
+          { href: '/my-tickets', label: 'My Tickets' },
+          { href: '/about', label: 'About' },
+        ]
+    : [
+        { href: '/events', label: 'Events' },
+        { href: '/about', label: 'About' },
+      ];
 
   const attendeeMenuItems = [
     { href: '/my-tickets', label: 'My Tickets', icon: Ticket },
@@ -32,7 +46,7 @@ const Navbar = () => {
   const organizerMenuItems = [
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/dashboard', label: 'Your Profits', icon: DollarSign },
-    { href: '/events', label: 'Events', icon: CalendarDays },
+    { href: '/create-event', label: 'Create Event', icon: CalendarDays },
   ];
 
   const menuItems = isOrganizer ? organizerMenuItems : attendeeMenuItems;
