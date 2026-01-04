@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Calendar, LogOut, LayoutDashboard, Ticket, Menu, X, History, DollarSign, CalendarDays } from 'lucide-react';
+import { LogOut, LayoutDashboard, Ticket, Menu, X, History, DollarSign, CalendarDays, Search } from 'lucide-react';
 import { useState } from 'react';
 
 const Navbar = () => {
@@ -38,7 +38,7 @@ const Navbar = () => {
       ];
 
   const attendeeMenuItems = [
-    { href: '/events', label: 'Discover Events', icon: Ticket },
+    { href: '/events', label: 'Discover Events', icon: Search },
     { href: '/my-tickets', label: 'My Tickets', icon: Ticket },
     { href: '/history', label: 'History', icon: History },
   ];
