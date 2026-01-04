@@ -125,7 +125,13 @@ const EventDetail = () => {
               className="lg:col-span-2"
             >
               {/* Event Info Card */}
-              <div className="bg-card rounded-2xl p-6 md:p-8 border border-border/50 mb-6">
+              <div 
+                className="rounded-xl p-6 md:p-8 border border-border/30 mb-6"
+                style={{
+                  background: 'rgba(45, 84, 94, 0.4)',
+                  backdropFilter: 'blur(12px)',
+                }}
+              >
                 <div className="flex flex-wrap gap-2 mb-4">
                   <Badge className="bg-primary/90 text-primary-foreground">
                     {event.category}
@@ -141,7 +147,7 @@ const EventDetail = () => {
 
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
                   <div className="flex items-center gap-3 text-muted-foreground">
-                    <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-secondary/50 flex items-center justify-center">
                       <Calendar className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -150,7 +156,7 @@ const EventDetail = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-3 text-muted-foreground">
-                    <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-secondary/50 flex items-center justify-center">
                       <Clock className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -159,7 +165,7 @@ const EventDetail = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-3 text-muted-foreground md:col-span-2">
-                    <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-secondary/50 flex items-center justify-center">
                       <MapPin className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -207,7 +213,13 @@ const EventDetail = () => {
               transition={{ delay: 0.1 }}
               className="lg:sticky lg:top-24 h-fit"
             >
-              <div className="bg-card rounded-2xl p-6 border border-border/50">
+              <div 
+                className="rounded-xl p-6 border border-border/30"
+                style={{
+                  background: 'rgba(45, 84, 94, 0.4)',
+                  backdropFilter: 'blur(12px)',
+                }}
+              >
                 <div className="flex items-baseline gap-2 mb-6">
                   <span className="text-3xl font-display font-bold text-foreground">
                     ${event.price}
@@ -224,7 +236,7 @@ const EventDetail = () => {
                     </div>
                     <span className="text-primary font-medium">{Math.round(percentageSold)}% sold</span>
                   </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                  <div className="h-2 bg-secondary/50 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-gradient-primary rounded-full transition-all duration-500"
                       style={{ width: `${percentageSold}%` }}
@@ -251,7 +263,7 @@ const EventDetail = () => {
                       <label className="text-sm text-muted-foreground mb-2 block">
                         Number of Tickets
                       </label>
-                      <div className="flex items-center justify-between bg-secondary rounded-lg p-2">
+                      <div className="flex items-center justify-between bg-secondary/50 rounded-lg p-2">
                         <Button
                           variant="ghost"
                           size="icon"
