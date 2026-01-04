@@ -5,6 +5,7 @@ import { useEvents } from '@/context/EventContext';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import CloudinaryUpload from '@/components/upload/CloudinaryUpload';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -17,7 +18,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowLeft, Upload, Calendar, MapPin, DollarSign, Users } from 'lucide-react';
+import { ArrowLeft, Calendar, MapPin, DollarSign, Users, Image as ImageIcon } from 'lucide-react';
 
 const CreateEvent = () => {
   const navigate = useNavigate();
@@ -159,13 +160,13 @@ const CreateEvent = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="image" className="text-foreground">Cover Image URL</Label>
-                  <Input
-                    id="image"
-                    value={formData.image}
-                    onChange={(e) => handleChange('image', e.target.value)}
-                    placeholder="https://..."
-                    className="mt-2 bg-secondary border-border text-foreground"
+                  <Label className="text-foreground flex items-center gap-2 mb-3">
+                    <ImageIcon className="w-4 h-4" />
+                    Cover Image
+                  </Label>
+                  <CloudinaryUpload
+                    currentImage={formData.image}
+                    onUploadSuccess={(url) => handleChange('image', url || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80')}
                   />
                 </div>
               </div>
