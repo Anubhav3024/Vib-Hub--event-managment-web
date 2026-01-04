@@ -28,55 +28,58 @@ const EventCard: React.FC<EventCardProps> = ({ event, index = 0 }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
-      className="group relative bg-card rounded-2xl overflow-hidden card-hover border border-border/50"
+      className="group relative rounded-xl overflow-hidden card-hover border border-primary/20 backdrop-blur-md"
+      style={{
+        background: 'rgba(45, 84, 94, 0.4)',
+      }}
     >
       {/* Image */}
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative h-36 overflow-hidden">
         <img
           src={event.image}
           alt={event.title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         
         {/* Category Badge */}
-        <Badge className="absolute top-4 left-4 bg-primary/90 text-primary-foreground">
+        <Badge className="absolute top-3 left-3 bg-primary/90 text-primary-foreground text-xs">
           {event.category}
         </Badge>
 
         {/* Price */}
-        <div className="absolute top-4 right-4 bg-card/90 backdrop-blur-sm rounded-lg px-3 py-1">
-          <span className="font-display font-bold text-foreground">${event.price}</span>
+        <div className="absolute top-3 right-3 bg-black/50 backdrop-blur-sm rounded-lg px-2 py-0.5">
+          <span className="font-display font-bold text-sm text-white">${event.price}</span>
         </div>
       </div>
 
       {/* Content */}
-      <div className="p-5">
-        <h3 className="font-display font-bold text-lg text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-1">
+      <div className="p-4">
+        <h3 className="font-display font-bold text-base text-white mb-1.5 group-hover:text-primary transition-colors line-clamp-1">
           {event.title}
         </h3>
 
-        <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
-          <div className="flex items-center gap-1.5">
-            <Calendar className="w-4 h-4" />
+        <div className="flex items-center gap-3 text-xs text-white/80 mb-2">
+          <div className="flex items-center gap-1">
+            <Calendar className="w-3.5 h-3.5" />
             <span>{formatDate(event.date)}</span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <MapPin className="w-4 h-4" />
-            <span className="truncate max-w-[120px]">{event.venue}</span>
+          <div className="flex items-center gap-1">
+            <MapPin className="w-3.5 h-3.5" />
+            <span className="truncate max-w-[100px]">{event.venue}</span>
           </div>
         </div>
 
         {/* Capacity indicator */}
-        <div className="mb-4">
-          <div className="flex items-center justify-between text-xs mb-1.5">
-            <div className="flex items-center gap-1 text-muted-foreground">
-              <Users className="w-3.5 h-3.5" />
-              <span>{availableTickets} tickets left</span>
+        <div className="mb-3">
+          <div className="flex items-center justify-between text-xs mb-1">
+            <div className="flex items-center gap-1 text-white/70">
+              <Users className="w-3 h-3" />
+              <span>{availableTickets} left</span>
             </div>
-            <span className="text-primary font-medium">{Math.round(percentageSold)}% sold</span>
+            <span className="text-primary font-medium">{Math.round(percentageSold)}%</span>
           </div>
-          <div className="h-1.5 bg-secondary rounded-full overflow-hidden">
+          <div className="h-1 bg-white/20 rounded-full overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${percentageSold}%` }}
@@ -87,9 +90,9 @@ const EventCard: React.FC<EventCardProps> = ({ event, index = 0 }) => {
         </div>
 
         <Link to={`/events/${event.id}`}>
-          <Button variant="outline" className="w-full group/btn">
+          <Button variant="outline" size="sm" className="w-full text-xs border-primary/40 bg-transparent hover:bg-primary/20 text-white hover:text-white">
             <span>View Event</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </Button>
         </Link>
       </div>
