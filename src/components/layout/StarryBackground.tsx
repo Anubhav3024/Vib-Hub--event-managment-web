@@ -211,6 +211,62 @@ const StarryBackground = () => {
           background: 'linear-gradient(180deg, #0a1a1f 0%, #12343b 40%, #2d545e 100%)' 
         }} 
       />
+
+      {/* Moon with glow effects */}
+      <div className="absolute top-[8%] right-[15%] w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32">
+        {/* Outer glow */}
+        <div 
+          className="absolute inset-0 rounded-full animate-pulse"
+          style={{
+            background: 'radial-gradient(circle, rgba(225, 200, 170, 0.15) 0%, transparent 70%)',
+            transform: 'scale(3)',
+          }}
+        />
+        {/* Middle glow */}
+        <div 
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(255, 245, 230, 0.2) 0%, transparent 60%)',
+            transform: 'scale(2)',
+          }}
+        />
+        {/* Inner glow */}
+        <div 
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(255, 250, 240, 0.3) 0%, transparent 50%)',
+            transform: 'scale(1.5)',
+          }}
+        />
+        {/* Moon body */}
+        <div 
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: 'radial-gradient(circle at 35% 35%, #fffef5 0%, #f5e6c8 30%, #e8d4b0 60%, #d4c4a0 100%)',
+            boxShadow: '0 0 40px rgba(255, 250, 240, 0.5), 0 0 80px rgba(225, 200, 170, 0.3)',
+          }}
+        />
+        {/* Moon craters/texture */}
+        <div 
+          className="absolute inset-0 rounded-full overflow-hidden opacity-20"
+          style={{
+            background: `
+              radial-gradient(circle at 25% 25%, rgba(180, 160, 140, 0.4) 0%, transparent 20%),
+              radial-gradient(circle at 60% 40%, rgba(180, 160, 140, 0.3) 0%, transparent 15%),
+              radial-gradient(circle at 45% 70%, rgba(180, 160, 140, 0.35) 0%, transparent 18%),
+              radial-gradient(circle at 75% 65%, rgba(180, 160, 140, 0.25) 0%, transparent 12%),
+              radial-gradient(circle at 30% 55%, rgba(180, 160, 140, 0.2) 0%, transparent 10%)
+            `,
+          }}
+        />
+        {/* Subtle shadow on moon edge */}
+        <div 
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: 'linear-gradient(135deg, transparent 40%, rgba(45, 84, 94, 0.15) 100%)',
+          }}
+        />
+      </div>
       
       {/* Stars and shooting stars canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
@@ -252,6 +308,14 @@ const StarryBackground = () => {
         className="absolute inset-x-0 top-[70%] h-[10%]"
         style={{
           background: 'linear-gradient(180deg, transparent 0%, rgba(225, 179, 130, 0.15) 50%, rgba(225, 179, 130, 0.25) 100%)'
+        }}
+      />
+
+      {/* Moon light reflection on horizon */}
+      <div 
+        className="absolute top-[68%] right-[10%] w-[30%] h-[8%] opacity-20"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(255, 250, 240, 0.4) 0%, transparent 70%)',
         }}
       />
     </div>
