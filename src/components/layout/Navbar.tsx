@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Calendar, User, LogOut, LayoutDashboard, Ticket, Menu, X } from 'lucide-react';
+import { Calendar, User, LogOut, LayoutDashboard, Ticket, Menu, X, History, DollarSign, CalendarDays } from 'lucide-react';
 import { useState } from 'react';
 
 const Navbar = () => {
@@ -17,10 +17,25 @@ const Navbar = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const isOrganizer = user?.role === 'organizer';
+
   const navLinks = [
     { href: '/events', label: 'Events' },
     { href: '/about', label: 'About' },
   ];
+
+  const attendeeMenuItems = [
+    { href: '/my-tickets', label: 'My Tickets', icon: Ticket },
+    { href: '/history', label: 'History', icon: History },
+  ];
+
+  const organizerMenuItems = [
+    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/dashboard', label: 'Your Profits', icon: DollarSign },
+    { href: '/events', label: 'Events', icon: CalendarDays },
+  ];
+
+  const menuItems = isOrganizer ? organizerMenuItems : attendeeMenuItems;
 
   return (
     <motion.header
@@ -71,18 +86,20 @@ const Navbar = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48 bg-card border-border">
-                <DropdownMenuItem asChild>
-                  <Link to="/dashboard" className="cursor-pointer">
-                    <LayoutDashboard className="w-4 h-4 mr-2" />
-                    Dashboard
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/my-tickets" className="cursor-pointer">
-                    <Ticket className="w-4 h-4 mr-2" />
-                    My Tickets
-                  </Link>
-                </DropdownMenuItem>
+                {/* User name display */}
+                <div className="px-2 py-2 border-b border-border">
+                  <p className="text-sm font-medium text-foreground">{user?.name}</p>
+                  <p className="text-xs text-muted-foreground capitalize">{user?.role}</p>
+                </div>
+                
+                {menuItems.map((item, index) => (
+                  <DropdownMenuItem key={index} asChild>
+                    <Link to={item.href} className="cursor-pointer">
+                      <item.icon className="w-4 h-4 mr-2" />
+                      {item.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
                 <DropdownMenuSeparator className="bg-border" />
                 <DropdownMenuItem onClick={logout} className="cursor-pointer text-destructive">
                   <LogOut className="w-4 h-4 mr-2" />
@@ -93,10 +110,10 @@ const Navbar = () => {
           ) : (
             <>
               <Button variant="ghost" size="sm" asChild>
-                <Link to="/login">Sign In</Link>
+                <Link to="/attendee-login">Explore Events</Link>
               </Button>
               <Button variant="gradient" size="sm" asChild>
-                <Link to="/register">Get Started</Link>
+                <Link to="/organizer-login">Host Events</Link>
               </Button>
             </>
           )}
@@ -142,23 +159,33 @@ const Navbar = () => {
             ))}
             {isAuthenticated ? (
               <>
-                <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)} className="text-sm text-muted-foreground">
-                  Dashboard
-                </Link>
-                <Link to="/my-tickets" onClick={() => setMobileMenuOpen(false)} className="text-sm text-muted-foreground">
-                  My Tickets
-                </Link>
-                <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="text-sm text-destructive text-left">
+                <div className="py-2 border-t border-border">
+                  <p className="text-sm font-medium text-foreground">{user?.name}</p>
+                  <p className="text-xs text-muted-foreground capitalize">{user?.role}</p>
+                </div>
+                {menuItems.map((item, index) => (
+                  <Link
+                    key={index}
+                    to={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-sm text-muted-foreground flex items-center gap-2"
+                  >
+                    <item.icon className="w-4 h-4" />
+                    {item.label}
+                  </Link>
+                ))}
+                <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="text-sm text-destructive text-left flex items-center gap-2">
+                  <LogOut className="w-4 h-4" />
                   Sign Out
                 </button>
               </>
             ) : (
-              <div className="flex gap-2">
-                <Button variant="ghost" size="sm" asChild className="flex-1">
-                  <Link to="/login">Sign In</Link>
+              <div className="flex flex-col gap-2">
+                <Button variant="ghost" size="sm" asChild className="justify-start">
+                  <Link to="/attendee-login" onClick={() => setMobileMenuOpen(false)}>Explore Events</Link>
                 </Button>
-                <Button variant="gradient" size="sm" asChild className="flex-1">
-                  <Link to="/register">Get Started</Link>
+                <Button variant="gradient" size="sm" asChild className="justify-start">
+                  <Link to="/organizer-login" onClick={() => setMobileMenuOpen(false)}>Host Events</Link>
                 </Button>
               </div>
             )}

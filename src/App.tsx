@@ -11,9 +11,12 @@ import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import AttendeeLogin from "./pages/AttendeeLogin";
+import OrganizerLogin from "./pages/OrganizerLogin";
 import Dashboard from "./pages/Dashboard";
 import CreateEvent from "./pages/CreateEvent";
 import MyTickets from "./pages/MyTickets";
+import History from "./pages/History";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
@@ -35,9 +38,12 @@ const App = () => (
                 <Route path="/events/:id" element={<EventDetail />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/attendee-login" element={<AttendeeLogin />} />
+                <Route path="/organizer-login" element={<OrganizerLogin />} />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/create-event" element={<CreateEvent />} />
                 <Route path="/my-tickets" element={<MyTickets />} />
+                <Route path="/history" element={<History />} />
                 <Route path="/about" element={<About />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

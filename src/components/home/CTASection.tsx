@@ -32,7 +32,7 @@ const CTASection = () => {
                 className="bg-background text-primary hover:bg-background/90"
                 asChild
               >
-                <Link to="/register" className="gap-2">
+                <Link to="/organizer-login" className="gap-2">
                   Get Started Free
                   <ArrowRight className="w-5 h-5" />
                 </Link>
@@ -43,7 +43,7 @@ const CTASection = () => {
                 className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
                 asChild
               >
-                <Link to="/events">Browse Events</Link>
+                <Link to="/attendee-login">Browse Events</Link>
               </Button>
             </div>
           </div>

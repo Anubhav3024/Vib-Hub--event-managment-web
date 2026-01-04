@@ -67,13 +67,13 @@ const HeroSection = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
           >
             <Button variant="gradient" size="xl" asChild>
-              <Link to="/events" className="gap-2">
+              <Link to="/attendee-login" className="gap-2">
                 Explore Events
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
             <Button variant="outline" size="xl" asChild>
-              <Link to="/register">Start Hosting</Link>
+              <Link to="/organizer-login">Start Hosting</Link>
             </Button>
           </motion.div>
 
