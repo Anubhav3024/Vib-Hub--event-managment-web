@@ -32,7 +32,14 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="border-t border-border bg-card/50">
+    <footer 
+      className="border-t border-primary/20"
+      style={{
+        background: 'rgba(18, 52, 59, 0.5)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+      }}
+    >
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand */}
@@ -51,7 +58,8 @@ const Footer = () => {
                 <a
                   key={index}
                   href={social.href}
-                  className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary/80 transition-colors"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center text-white/70 hover:text-primary transition-colors"
+                  style={{ background: 'rgba(225, 179, 130, 0.15)' }}
                 >
                   <social.icon className="w-5 h-5" />
                 </a>

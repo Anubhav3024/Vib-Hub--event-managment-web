@@ -26,7 +26,12 @@ const Navbar = () => {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-border/50"
+      className="fixed top-0 left-0 right-0 z-50 border-b border-primary/20"
+      style={{
+        background: 'rgba(18, 52, 59, 0.6)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+      }}
     >
       <nav className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
@@ -115,7 +120,12 @@ const Navbar = () => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden glass-card border-t border-border/50 p-4"
+          className="md:hidden border-t border-primary/20 p-4"
+          style={{
+            background: 'rgba(18, 52, 59, 0.8)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+          }}
         >
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
