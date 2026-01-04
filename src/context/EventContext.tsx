@@ -30,6 +30,11 @@ const sampleEvents: Event[] = [
     capacity: 5000,
     ticketsSold: 3247,
     image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80',
+      'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&q=80',
+      'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80',
+    ],
     category: 'Music',
     organizer: 'Neon Productions',
     createdAt: '2025-12-01',
@@ -46,6 +51,11 @@ const sampleEvents: Event[] = [
     capacity: 2000,
     ticketsSold: 1856,
     image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80',
+      'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80',
+      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&q=80',
+    ],
     category: 'Technology',
     organizer: 'TechForward Inc',
     createdAt: '2025-12-05',
@@ -62,6 +72,10 @@ const sampleEvents: Event[] = [
     capacity: 1500,
     ticketsSold: 892,
     image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80',
+      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
+    ],
     category: 'Food & Drink',
     organizer: 'Culinary Events Co',
     createdAt: '2025-12-10',
@@ -78,6 +92,9 @@ const sampleEvents: Event[] = [
     capacity: 500,
     ticketsSold: 423,
     image: 'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=800&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=800&q=80',
+    ],
     category: 'Comedy',
     organizer: 'Comedy Central Live',
     createdAt: '2025-12-15',
@@ -94,6 +111,12 @@ const sampleEvents: Event[] = [
     capacity: 10000,
     ticketsSold: 7234,
     image: 'https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?w=800&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?w=800&q=80',
+      'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80',
+      'https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=800&q=80',
+      'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&q=80',
+    ],
     category: 'Sports',
     organizer: 'RunCity Events',
     createdAt: '2025-12-20',
@@ -110,6 +133,11 @@ const sampleEvents: Event[] = [
     capacity: 800,
     ticketsSold: 567,
     image: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=800&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=800&q=80',
+      'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=800&q=80',
+      'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=800&q=80',
+    ],
     category: 'Art',
     organizer: 'Digital Canvas Collective',
     createdAt: '2025-12-22',
@@ -125,7 +153,14 @@ export const EventProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const storedTickets = localStorage.getItem('tickets');
     
     if (storedEvents) {
-      setEvents(JSON.parse(storedEvents));
+      // Check if stored events have gallery field, if not use sample events
+      const parsedEvents = JSON.parse(storedEvents);
+      if (parsedEvents.length > 0 && parsedEvents[0].gallery === undefined) {
+        setEvents(sampleEvents);
+        localStorage.setItem('events', JSON.stringify(sampleEvents));
+      } else {
+        setEvents(parsedEvents);
+      }
     } else {
       setEvents(sampleEvents);
       localStorage.setItem('events', JSON.stringify(sampleEvents));

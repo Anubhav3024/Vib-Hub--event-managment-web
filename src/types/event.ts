@@ -10,6 +10,7 @@ export interface Event {
   capacity: number;
   ticketsSold: number;
   image: string;
+  gallery: string[];
   category: string;
   organizer: string;
   createdAt: string;

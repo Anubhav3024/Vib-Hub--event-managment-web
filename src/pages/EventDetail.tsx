@@ -5,9 +5,9 @@ import { useEvents } from '@/context/EventContext';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import EventGallery from '@/components/events/EventGallery';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import {
   Calendar,
@@ -99,26 +99,22 @@ const EventDetail = () => {
     <div className="min-h-screen">
       <Navbar />
       <main className="pt-20 pb-12">
-        {/* Hero Image */}
-        <div className="relative h-[50vh] min-h-[400px]">
-          <img
-            src={event.image}
-            alt={event.title}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-          
-          {/* Back Button */}
-          <motion.button
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            onClick={() => navigate(-1)}
-            className="absolute top-24 left-4 md:left-8 flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            <span>Back</span>
-          </motion.button>
-        </div>
+        {/* Hero Gallery */}
+        <EventGallery 
+          images={event.gallery?.length > 0 ? event.gallery : [event.image]} 
+          title={event.title} 
+        />
+        
+        {/* Back Button - positioned over gallery */}
+        <motion.button
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          onClick={() => navigate(-1)}
+          className="fixed top-24 left-4 md:left-8 z-20 flex items-center gap-2 px-3 py-2 rounded-full bg-background/80 backdrop-blur-sm text-foreground/80 hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span className="text-sm">Back</span>
+        </motion.button>
 
         <div className="container mx-auto px-4 -mt-32 relative z-10">
           <div className="grid lg:grid-cols-3 gap-8">
