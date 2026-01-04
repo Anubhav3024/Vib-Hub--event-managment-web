@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { useAuth } from '@/context/AuthContext';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Calendar, ArrowRight } from 'lucide-react';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { useAuth } from "@/context/AuthContext";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Calendar, ArrowRight } from "lucide-react";
 
 const Login = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [role, setRole] = useState<'attendee' | 'organizer'>('attendee');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState<"attendee" | "organizer">("attendee");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     login(email, password, role);
-    navigate(role === 'organizer' ? '/dashboard' : '/events');
+    navigate(role === "organizer" ? "/dashboard" : "/events");
   };
 
   return (
@@ -31,7 +31,18 @@ const Login = () => {
         >
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 mb-8">
-            <img src="/logo.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
+            <div
+              className="w-10 h-10 rounded-full bg-cover bg-center"
+              style={{
+                backgroundImage: "url(/logo.png)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                WebkitMaskImage:
+                  "radial-gradient(circle, black 100%, transparent 100%)",
+                maskImage:
+                  "radial-gradient(circle, black 100%, transparent 100%)",
+              }}
+            />
             <span className="text-xl font-display font-bold">
               <span className="text-white">Vibe </span>
               <span className="text-primary">Hub</span>
@@ -52,38 +63,52 @@ const Login = () => {
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
-                  onClick={() => setRole('attendee')}
+                  onClick={() => setRole("attendee")}
                   className={`p-4 rounded-xl border-2 transition-all ${
-                    role === 'attendee'
-                      ? 'border-primary bg-primary/10'
-                      : 'border-border hover:border-primary/50'
+                    role === "attendee"
+                      ? "border-primary bg-primary/10"
+                      : "border-border hover:border-primary/50"
                   }`}
                 >
-                  <span className={`font-medium ${role === 'attendee' ? 'text-primary' : 'text-foreground'}`}>
+                  <span
+                    className={`font-medium ${
+                      role === "attendee" ? "text-primary" : "text-foreground"
+                    }`}
+                  >
                     Attendee
                   </span>
-                  <p className="text-xs text-muted-foreground mt-1">Looking for events</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Looking for events
+                  </p>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setRole('organizer')}
+                  onClick={() => setRole("organizer")}
                   className={`p-4 rounded-xl border-2 transition-all ${
-                    role === 'organizer'
-                      ? 'border-primary bg-primary/10'
-                      : 'border-border hover:border-primary/50'
+                    role === "organizer"
+                      ? "border-primary bg-primary/10"
+                      : "border-border hover:border-primary/50"
                   }`}
                 >
-                  <span className={`font-medium ${role === 'organizer' ? 'text-primary' : 'text-foreground'}`}>
+                  <span
+                    className={`font-medium ${
+                      role === "organizer" ? "text-primary" : "text-foreground"
+                    }`}
+                  >
                     Organizer
                   </span>
-                  <p className="text-xs text-muted-foreground mt-1">Hosting events</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Hosting events
+                  </p>
                 </button>
               </div>
             </div>
 
             {/* Email */}
             <div>
-              <Label htmlFor="email" className="text-foreground">Email</Label>
+              <Label htmlFor="email" className="text-foreground">
+                Email
+              </Label>
               <Input
                 id="email"
                 type="email"
@@ -97,7 +122,9 @@ const Login = () => {
 
             {/* Password */}
             <div>
-              <Label htmlFor="password" className="text-foreground">Password</Label>
+              <Label htmlFor="password" className="text-foreground">
+                Password
+              </Label>
               <Input
                 id="password"
                 type="password"
@@ -109,14 +136,19 @@ const Login = () => {
               />
             </div>
 
-            <Button type="submit" variant="gradient" size="lg" className="w-full">
+            <Button
+              type="submit"
+              variant="gradient"
+              size="lg"
+              className="w-full"
+            >
               Sign In
               <ArrowRight className="w-4 h-4" />
             </Button>
           </form>
 
           <p className="text-center text-muted-foreground mt-6">
-            Don't have an account?{' '}
+            Don't have an account?{" "}
             <Link to="/register" className="text-primary hover:underline">
               Sign up
             </Link>
@@ -139,7 +171,8 @@ const Login = () => {
               Discover Amazing Events
             </h2>
             <p className="text-primary-foreground/80 text-lg max-w-md">
-              Join thousands of people experiencing unforgettable moments at events near you.
+              Join thousands of people experiencing unforgettable moments at
+              events near you.
             </p>
           </div>
         </div>

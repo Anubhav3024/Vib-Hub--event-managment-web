@@ -1,29 +1,34 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { useAuth } from '@/context/AuthContext';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Calendar, ArrowRight, Ticket } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { useAuth } from "@/context/AuthContext";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Calendar, ArrowRight, Ticket } from "lucide-react";
 
 const AttendeeLogin = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const { user, login, register } = useAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
-  const [name, setName] = useState('');
-  const { register } = useAuth();
+  const [name, setName] = useState("");
+
+  // Navigate to events once user is authenticated as attendee
+  useEffect(() => {
+    if (user?.role === "attendee") {
+      navigate("/events");
+    }
+  }, [user, navigate]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isSignUp) {
-      register(name, email, password, 'attendee');
+      register(name, email, password, "attendee");
     } else {
-      login(email, password, 'attendee');
+      login(email, password, "attendee");
     }
-    navigate('/events');
   };
 
   return (
@@ -59,7 +64,18 @@ const AttendeeLogin = () => {
         >
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 mb-8">
-            <img src="/logo.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
+            <div
+              className="w-10 h-10 rounded-full bg-cover bg-center"
+              style={{
+                backgroundImage: "url(/logo.png)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                WebkitMaskImage:
+                  "radial-gradient(circle, black 100%, transparent 100%)",
+                maskImage:
+                  "radial-gradient(circle, black 100%, transparent 100%)",
+              }}
+            />
             <span className="text-xl font-display font-bold">
               <span className="text-white">Vibe </span>
               <span className="text-primary">Hub</span>
@@ -67,16 +83,20 @@ const AttendeeLogin = () => {
           </Link>
 
           <h1 className="text-3xl font-display font-bold text-foreground mb-2">
-            {isSignUp ? 'Create Your Account' : 'Welcome Back'}
+            {isSignUp ? "Create Your Account" : "Welcome Back"}
           </h1>
           <p className="text-muted-foreground mb-8">
-            {isSignUp ? 'Sign up to explore and attend amazing events' : 'Sign in to continue exploring events'}
+            {isSignUp
+              ? "Sign up to explore and attend amazing events"
+              : "Sign in to continue exploring events"}
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             {isSignUp && (
               <div>
-                <Label htmlFor="name" className="text-foreground">Full Name</Label>
+                <Label htmlFor="name" className="text-foreground">
+                  Full Name
+                </Label>
                 <Input
                   id="name"
                   type="text"
@@ -90,7 +110,9 @@ const AttendeeLogin = () => {
             )}
 
             <div>
-              <Label htmlFor="email" className="text-foreground">Email</Label>
+              <Label htmlFor="email" className="text-foreground">
+                Email
+              </Label>
               <Input
                 id="email"
                 type="email"
@@ -103,7 +125,9 @@ const AttendeeLogin = () => {
             </div>
 
             <div>
-              <Label htmlFor="password" className="text-foreground">Password</Label>
+              <Label htmlFor="password" className="text-foreground">
+                Password
+              </Label>
               <Input
                 id="password"
                 type="password"
@@ -115,27 +139,35 @@ const AttendeeLogin = () => {
               />
             </div>
 
-            <Button type="submit" variant="gradient" size="lg" className="w-full">
-              {isSignUp ? 'Create Account' : 'Sign In'}
+            <Button
+              type="submit"
+              variant="gradient"
+              size="lg"
+              className="w-full"
+            >
+              {isSignUp ? "Create Account" : "Sign In"}
               <ArrowRight className="w-4 h-4" />
             </Button>
           </form>
 
           <p className="text-center text-muted-foreground mt-6">
-            {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
+            {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
             <button
               type="button"
               onClick={() => setIsSignUp(!isSignUp)}
               className="text-primary hover:underline"
             >
-              {isSignUp ? 'Sign in' : 'Sign up'}
+              {isSignUp ? "Sign in" : "Sign up"}
             </button>
           </p>
 
           <div className="mt-6 pt-6 border-t border-border text-center">
             <p className="text-sm text-muted-foreground">
-              Want to host events instead?{' '}
-              <Link to="/organizer-login" className="text-primary hover:underline">
+              Want to host events instead?{" "}
+              <Link
+                to="/organizer-login"
+                className="text-primary hover:underline"
+              >
                 Switch to Host
               </Link>
             </p>

@@ -1,24 +1,24 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { useAuth } from '@/context/AuthContext';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Calendar, ArrowRight } from 'lucide-react';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { useAuth } from "@/context/AuthContext";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Calendar, ArrowRight } from "lucide-react";
 
 const Register = () => {
   const navigate = useNavigate();
   const { register } = useAuth();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [role, setRole] = useState<'attendee' | 'organizer'>('attendee');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState<"attendee" | "organizer">("attendee");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     register(name, email, password, role);
-    navigate(role === 'organizer' ? '/dashboard' : '/events');
+    navigate(role === "organizer" ? "/dashboard" : "/events");
   };
 
   return (
@@ -38,7 +38,8 @@ const Register = () => {
               Start Your Journey
             </h2>
             <p className="text-accent-foreground/80 text-lg max-w-md">
-              Create and manage events or discover experiences that match your interests.
+              Create and manage events or discover experiences that match your
+              interests.
             </p>
           </div>
         </div>
@@ -53,7 +54,18 @@ const Register = () => {
         >
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 mb-8">
-            <img src="/logo.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
+            <div
+              className="w-10 h-10 rounded-full bg-cover bg-center"
+              style={{
+                backgroundImage: "url(/logo.png)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                WebkitMaskImage:
+                  "radial-gradient(circle, black 100%, transparent 100%)",
+                maskImage:
+                  "radial-gradient(circle, black 100%, transparent 100%)",
+              }}
+            />
             <span className="text-xl font-display font-bold">
               <span className="text-white">Vibe </span>
               <span className="text-primary">Hub</span>
@@ -74,38 +86,52 @@ const Register = () => {
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
-                  onClick={() => setRole('attendee')}
+                  onClick={() => setRole("attendee")}
                   className={`p-4 rounded-xl border-2 transition-all ${
-                    role === 'attendee'
-                      ? 'border-primary bg-primary/10'
-                      : 'border-border hover:border-primary/50'
+                    role === "attendee"
+                      ? "border-primary bg-primary/10"
+                      : "border-border hover:border-primary/50"
                   }`}
                 >
-                  <span className={`font-medium ${role === 'attendee' ? 'text-primary' : 'text-foreground'}`}>
+                  <span
+                    className={`font-medium ${
+                      role === "attendee" ? "text-primary" : "text-foreground"
+                    }`}
+                  >
                     Attend Events
                   </span>
-                  <p className="text-xs text-muted-foreground mt-1">Discover & book</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Discover & book
+                  </p>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setRole('organizer')}
+                  onClick={() => setRole("organizer")}
                   className={`p-4 rounded-xl border-2 transition-all ${
-                    role === 'organizer'
-                      ? 'border-primary bg-primary/10'
-                      : 'border-border hover:border-primary/50'
+                    role === "organizer"
+                      ? "border-primary bg-primary/10"
+                      : "border-border hover:border-primary/50"
                   }`}
                 >
-                  <span className={`font-medium ${role === 'organizer' ? 'text-primary' : 'text-foreground'}`}>
+                  <span
+                    className={`font-medium ${
+                      role === "organizer" ? "text-primary" : "text-foreground"
+                    }`}
+                  >
                     Host Events
                   </span>
-                  <p className="text-xs text-muted-foreground mt-1">Create & manage</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Create & manage
+                  </p>
                 </button>
               </div>
             </div>
 
             {/* Name */}
             <div>
-              <Label htmlFor="name" className="text-foreground">Full Name</Label>
+              <Label htmlFor="name" className="text-foreground">
+                Full Name
+              </Label>
               <Input
                 id="name"
                 type="text"
@@ -119,7 +145,9 @@ const Register = () => {
 
             {/* Email */}
             <div>
-              <Label htmlFor="email" className="text-foreground">Email</Label>
+              <Label htmlFor="email" className="text-foreground">
+                Email
+              </Label>
               <Input
                 id="email"
                 type="email"
@@ -133,7 +161,9 @@ const Register = () => {
 
             {/* Password */}
             <div>
-              <Label htmlFor="password" className="text-foreground">Password</Label>
+              <Label htmlFor="password" className="text-foreground">
+                Password
+              </Label>
               <Input
                 id="password"
                 type="password"
@@ -145,14 +175,19 @@ const Register = () => {
               />
             </div>
 
-            <Button type="submit" variant="gradient" size="lg" className="w-full">
+            <Button
+              type="submit"
+              variant="gradient"
+              size="lg"
+              className="w-full"
+            >
               Create Account
               <ArrowRight className="w-4 h-4" />
             </Button>
           </form>
 
           <p className="text-center text-muted-foreground mt-6">
-            Already have an account?{' '}
+            Already have an account?{" "}
             <Link to="/login" className="text-primary hover:underline">
               Sign in
             </Link>

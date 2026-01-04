@@ -1,28 +1,34 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { useAuth } from '@/context/AuthContext';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Calendar, ArrowRight, LayoutDashboard } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { useAuth } from "@/context/AuthContext";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Calendar, ArrowRight, LayoutDashboard } from "lucide-react";
 
 const OrganizerLogin = () => {
   const navigate = useNavigate();
-  const { login, register } = useAuth();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const { user, login, register } = useAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
+
+  // Navigate to dashboard once user is authenticated as organizer
+  useEffect(() => {
+    if (user?.role === "organizer") {
+      navigate("/dashboard");
+    }
+  }, [user, navigate]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isSignUp) {
-      register(name, email, password, 'organizer');
+      register(name, email, password, "organizer");
     } else {
-      login(email, password, 'organizer');
+      login(email, password, "organizer");
     }
-    navigate('/dashboard');
   };
 
   return (
@@ -36,7 +42,18 @@ const OrganizerLogin = () => {
         >
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 mb-8">
-            <img src="/logo.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
+            <div
+              className="w-10 h-10 rounded-full bg-cover bg-center"
+              style={{
+                backgroundImage: "url(/logo.png)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                WebkitMaskImage:
+                  "radial-gradient(circle, black 100%, transparent 100%)",
+                maskImage:
+                  "radial-gradient(circle, black 100%, transparent 100%)",
+              }}
+            />
             <span className="text-xl font-display font-bold">
               <span className="text-white">Vibe </span>
               <span className="text-primary">Hub</span>
@@ -44,16 +61,20 @@ const OrganizerLogin = () => {
           </Link>
 
           <h1 className="text-3xl font-display font-bold text-foreground mb-2">
-            {isSignUp ? 'Start Hosting Events' : 'Welcome Back, Organizer'}
+            {isSignUp ? "Start Hosting Events" : "Welcome Back, Organizer"}
           </h1>
           <p className="text-muted-foreground mb-8">
-            {isSignUp ? 'Create your organizer account to start hosting' : 'Sign in to manage your events'}
+            {isSignUp
+              ? "Create your organizer account to start hosting"
+              : "Sign in to manage your events"}
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             {isSignUp && (
               <div>
-                <Label htmlFor="name" className="text-foreground">Organization / Full Name</Label>
+                <Label htmlFor="name" className="text-foreground">
+                  Organization / Full Name
+                </Label>
                 <Input
                   id="name"
                   type="text"
@@ -67,7 +88,9 @@ const OrganizerLogin = () => {
             )}
 
             <div>
-              <Label htmlFor="email" className="text-foreground">Email</Label>
+              <Label htmlFor="email" className="text-foreground">
+                Email
+              </Label>
               <Input
                 id="email"
                 type="email"
@@ -80,7 +103,9 @@ const OrganizerLogin = () => {
             </div>
 
             <div>
-              <Label htmlFor="password" className="text-foreground">Password</Label>
+              <Label htmlFor="password" className="text-foreground">
+                Password
+              </Label>
               <Input
                 id="password"
                 type="password"
@@ -92,27 +117,35 @@ const OrganizerLogin = () => {
               />
             </div>
 
-            <Button type="submit" variant="gradient" size="lg" className="w-full">
-              {isSignUp ? 'Create Organizer Account' : 'Sign In to Dashboard'}
+            <Button
+              type="submit"
+              variant="gradient"
+              size="lg"
+              className="w-full"
+            >
+              {isSignUp ? "Create Organizer Account" : "Sign In to Dashboard"}
               <ArrowRight className="w-4 h-4" />
             </Button>
           </form>
 
           <p className="text-center text-muted-foreground mt-6">
-            {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
+            {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
             <button
               type="button"
               onClick={() => setIsSignUp(!isSignUp)}
               className="text-primary hover:underline"
             >
-              {isSignUp ? 'Sign in' : 'Sign up'}
+              {isSignUp ? "Sign in" : "Sign up"}
             </button>
           </p>
 
           <div className="mt-6 pt-6 border-t border-border text-center">
             <p className="text-sm text-muted-foreground">
-              Looking to attend events?{' '}
-              <Link to="/attendee-login" className="text-primary hover:underline">
+              Looking to attend events?{" "}
+              <Link
+                to="/attendee-login"
+                className="text-primary hover:underline"
+              >
                 Switch to Attendee
               </Link>
             </p>
@@ -136,7 +169,8 @@ const OrganizerLogin = () => {
               Host Unforgettable Events
             </h2>
             <p className="text-primary-foreground/80 text-lg max-w-md">
-              Create events, sell tickets, and track your success with powerful analytics.
+              Create events, sell tickets, and track your success with powerful
+              analytics.
             </p>
           </div>
         </div>
