@@ -15,8 +15,10 @@ const History = () => {
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/attendee-login');
+    } else if (user?.role !== 'attendee') {
+      navigate('/dashboard');
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, user, navigate]);
 
   const userTickets = tickets.filter(ticket => ticket.userId === user?.id);
   

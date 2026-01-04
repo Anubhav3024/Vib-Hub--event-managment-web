@@ -53,8 +53,13 @@ const Dashboard = () => {
   const [selectedEvent, setSelectedEvent] = useState<string | null>(null);
   const [scanInput, setScanInput] = useState('');
 
-  if (!isAuthenticated || user?.role !== 'organizer') {
-    navigate('/login');
+  if (!isAuthenticated) {
+    navigate('/organizer-login');
+    return null;
+  }
+
+  if (user?.role !== 'organizer') {
+    navigate('/events');
     return null;
   }
 
