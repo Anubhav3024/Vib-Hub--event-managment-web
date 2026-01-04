@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Sparkles, Users, Zap, Shield } from 'lucide-react';
@@ -15,6 +15,21 @@ const HeroSection = () => {
     { icon: Shield, label: 'Secure Payments' },
     { icon: Users, label: 'QR Check-in' },
   ];
+
+  const taglineWords = ['Feel', 'the', 'Fun', '✨'];
+
+  const wordVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: 0.5 + i * 0.2,
+        duration: 0.4,
+        ease: [0.25, 0.1, 0.25, 1],
+      },
+    }),
+  };
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -47,15 +62,20 @@ const HeroSection = () => {
             <span className="text-gradient-primary">Vibe Hub</span>
           </motion.h1>
 
-          {/* Secondary Tagline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="text-2xl md:text-3xl font-display font-semibold text-primary mb-6"
-          >
-            Feel the Fun ✨
-          </motion.p>
+          {/* Secondary Tagline with Typewriter Effect */}
+          <div className="text-2xl md:text-3xl font-display font-semibold text-primary mb-6 flex justify-center gap-2 flex-wrap">
+            {taglineWords.map((word, i) => (
+              <motion.span
+                key={i}
+                custom={i}
+                initial="hidden"
+                animate="visible"
+                variants={wordVariants}
+              >
+                {word}
+              </motion.span>
+            ))}
+          </div>
 
           {/* Subheadline */}
           <motion.p
