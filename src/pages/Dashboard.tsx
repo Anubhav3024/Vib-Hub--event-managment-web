@@ -207,50 +207,123 @@ const Dashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"
           >
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className="bg-card rounded-2xl p-6 border border-border/50"
+                className="rounded-xl p-4 border border-border/30"
+                style={{
+                  background: 'rgba(45, 84, 94, 0.4)',
+                  backdropFilter: 'blur(12px)',
+                }}
               >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center">
-                    <stat.icon className="w-5 h-5 text-primary-foreground" />
+                <div className="flex items-center justify-between mb-2">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center">
+                    <stat.icon className="w-4 h-4 text-primary-foreground" />
                   </div>
                   <span className="text-xs font-medium text-success flex items-center gap-1">
                     {stat.change}
                     <ArrowUpRight className="w-3 h-3" />
                   </span>
                 </div>
-                <p className="text-2xl font-display font-bold text-foreground mb-1">
+                <p className="text-xl font-display font-bold text-foreground mb-0.5">
                   {stat.value}
                 </p>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
+                <p className="text-xs text-muted-foreground">{stat.label}</p>
               </div>
             ))}
           </motion.div>
 
+          {/* Events List */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="rounded-xl border border-border/30 mb-6"
+            style={{
+              background: 'rgba(45, 84, 94, 0.4)',
+              backdropFilter: 'blur(12px)',
+            }}
+          >
+            <div className="p-4 border-b border-border/30">
+              <h3 className="text-base font-display font-semibold text-foreground">
+                Your Events
+              </h3>
+            </div>
+            <div className="divide-y divide-border/30">
+              {events.map((event) => (
+                <div
+                  key={event.id}
+                  className="p-3 md:p-4 flex flex-col md:flex-row md:items-center gap-3"
+                >
+                  <img
+                    src={event.image}
+                    alt={event.title}
+                    className="w-full md:w-20 h-28 md:h-14 object-cover rounded-lg"
+                  />
+                  <div className="flex-1">
+                    <h4 className="font-semibold text-foreground text-sm mb-1">{event.title}</h4>
+                    <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+                      <span>{event.date}</span>
+                      <span>•</span>
+                      <span>{event.venue}</span>
+                      <span>•</span>
+                      <span>{event.ticketsSold}/{event.capacity} sold</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="text-right">
+                      <p className="font-semibold text-foreground text-sm">
+                        ${getEventTickets(event.id).reduce((sum, t) => sum + t.totalPrice, 0)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">revenue</p>
+                    </div>
+                    <div className="flex gap-1">
+                      <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
+                        <Link to={`/events/${event.id}`}>
+                          <Edit className="w-4 h-4" />
+                        </Link>
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-destructive h-8 w-8"
+                        onClick={() => handleDeleteEvent(event.id)}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
           {/* Charts */}
-          <div className="grid lg:grid-cols-2 gap-6 mb-8">
+          <div className="grid lg:grid-cols-2 gap-4 mb-6">
             {/* Revenue Chart */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="bg-card rounded-2xl p-6 border border-border/50"
+              transition={{ delay: 0.3 }}
+              className="rounded-xl p-4 border border-border/30"
+              style={{
+                background: 'rgba(45, 84, 94, 0.4)',
+                backdropFilter: 'blur(12px)',
+              }}
             >
-              <h3 className="text-lg font-display font-semibold text-foreground mb-4">
+              <h3 className="text-base font-display font-semibold text-foreground mb-3">
                 Revenue by Event
               </h3>
-              <ResponsiveContainer width="100%" height={250}>
+              <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={revenueData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                  <XAxis dataKey="name" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
-                  <YAxis tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
+                  <XAxis dataKey="name" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11 }} />
+                  <YAxis tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: 'hsl(var(--card))',
+                      backgroundColor: 'rgba(45, 84, 94, 0.9)',
                       border: '1px solid hsl(var(--border))',
                       borderRadius: '8px',
                       color: 'hsl(var(--foreground))',
@@ -271,20 +344,24 @@ const Dashboard = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="bg-card rounded-2xl p-6 border border-border/50"
+              transition={{ delay: 0.4 }}
+              className="rounded-xl p-4 border border-border/30"
+              style={{
+                background: 'rgba(45, 84, 94, 0.4)',
+                backdropFilter: 'blur(12px)',
+              }}
             >
-              <h3 className="text-lg font-display font-semibold text-foreground mb-4">
+              <h3 className="text-base font-display font-semibold text-foreground mb-3">
                 Tickets by Category
               </h3>
-              <ResponsiveContainer width="100%" height={250}>
+              <ResponsiveContainer width="100%" height={200}>
                 <PieChart>
                   <Pie
                     data={categoryData}
                     cx="50%"
                     cy="50%"
-                    innerRadius={60}
-                    outerRadius={100}
+                    innerRadius={50}
+                    outerRadius={80}
                     paddingAngle={2}
                     dataKey="value"
                   >
@@ -294,7 +371,7 @@ const Dashboard = () => {
                   </Pie>
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: 'hsl(var(--card))',
+                      backgroundColor: 'rgba(45, 84, 94, 0.9)',
                       border: '1px solid hsl(var(--border))',
                       borderRadius: '8px',
                       color: 'hsl(var(--foreground))',
@@ -302,11 +379,11 @@ const Dashboard = () => {
                   />
                 </PieChart>
               </ResponsiveContainer>
-              <div className="flex flex-wrap gap-3 justify-center mt-4">
+              <div className="flex flex-wrap gap-2 justify-center mt-3">
                 {categoryData.map((cat, index) => (
-                  <div key={cat.name} className="flex items-center gap-2">
+                  <div key={cat.name} className="flex items-center gap-1.5">
                     <div
-                      className="w-3 h-3 rounded-full"
+                      className="w-2.5 h-2.5 rounded-full"
                       style={{ backgroundColor: COLORS[index % COLORS.length] }}
                     />
                     <span className="text-xs text-muted-foreground">{cat.name}</span>
@@ -315,67 +392,6 @@ const Dashboard = () => {
               </div>
             </motion.div>
           </div>
-
-          {/* Events List */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="bg-card rounded-2xl border border-border/50"
-          >
-            <div className="p-6 border-b border-border/50">
-              <h3 className="text-lg font-display font-semibold text-foreground">
-                Your Events
-              </h3>
-            </div>
-            <div className="divide-y divide-border/50">
-              {events.map((event) => (
-                <div
-                  key={event.id}
-                  className="p-4 md:p-6 flex flex-col md:flex-row md:items-center gap-4"
-                >
-                  <img
-                    src={event.image}
-                    alt={event.title}
-                    className="w-full md:w-24 h-32 md:h-16 object-cover rounded-lg"
-                  />
-                  <div className="flex-1">
-                    <h4 className="font-semibold text-foreground mb-1">{event.title}</h4>
-                    <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
-                      <span>{event.date}</span>
-                      <span>•</span>
-                      <span>{event.venue}</span>
-                      <span>•</span>
-                      <span>{event.ticketsSold}/{event.capacity} sold</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="text-right">
-                      <p className="font-semibold text-foreground">
-                        ${getEventTickets(event.id).reduce((sum, t) => sum + t.totalPrice, 0)}
-                      </p>
-                      <p className="text-xs text-muted-foreground">revenue</p>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button variant="ghost" size="icon" asChild>
-                        <Link to={`/events/${event.id}`}>
-                          <Edit className="w-4 h-4" />
-                        </Link>
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-destructive"
-                        onClick={() => handleDeleteEvent(event.id)}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
         </div>
       </main>
       <Footer />
