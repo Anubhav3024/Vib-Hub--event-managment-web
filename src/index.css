@@ -6,71 +6,78 @@
 
 @layer base {
   :root {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
+    /* Night Blue Shadow - Darkest */
+    --background: 190 53% 15%;
+    --foreground: 31 60% 90%;
 
-    --card: 240 10% 6%;
-    --card-foreground: 0 0% 98%;
+    /* Night Blue - Dark */
+    --card: 192 35% 27%;
+    --card-foreground: 31 60% 95%;
 
-    --popover: 240 10% 6%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 192 35% 27%;
+    --popover-foreground: 31 60% 95%;
 
-    --primary: 16 100% 60%;
-    --primary-foreground: 0 0% 100%;
+    /* Sand Tan - Primary */
+    --primary: 31 60% 70%;
+    --primary-foreground: 190 53% 15%;
 
-    --secondary: 240 6% 12%;
-    --secondary-foreground: 0 0% 98%;
+    /* Night Blue */
+    --secondary: 192 35% 27%;
+    --secondary-foreground: 31 60% 90%;
 
-    --muted: 240 6% 15%;
-    --muted-foreground: 240 5% 55%;
+    /* Muted - Night Blue variant */
+    --muted: 190 40% 22%;
+    --muted-foreground: 31 40% 65%;
 
-    --accent: 280 70% 55%;
-    --accent-foreground: 0 0% 100%;
+    /* Sand Tan Shadow - Accent */
+    --accent: 29 49% 59%;
+    --accent-foreground: 190 53% 15%;
 
-    --success: 142 70% 45%;
+    --success: 142 50% 45%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    --warning: 38 80% 55%;
+    --warning-foreground: 190 53% 15%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 6% 20%;
-    --input: 240 6% 15%;
-    --ring: 16 100% 60%;
+    --border: 192 30% 35%;
+    --input: 190 40% 22%;
+    --ring: 31 60% 70%;
 
     --radius: 0.75rem;
 
-    /* Custom gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(16, 100%, 60%) 0%, hsl(340, 80%, 55%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(280, 70%, 55%) 0%, hsl(200, 80%, 60%) 100%);
-    --gradient-dark: linear-gradient(180deg, hsl(240, 10%, 8%) 0%, hsl(240, 10%, 4%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(240, 10%, 10%) 0%, hsl(240, 10%, 6%) 100%);
-    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(16, 100%, 60%, 0.15) 0%, transparent 50%);
+    /* Custom gradients - Sand to Sand Shadow */
+    --gradient-primary: linear-gradient(135deg, hsl(31, 60%, 70%) 0%, hsl(29, 49%, 59%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(29, 49%, 59%) 0%, hsl(31, 60%, 70%) 100%);
+    /* Night Blue gradients */
+    --gradient-dark: linear-gradient(180deg, hsl(192, 35%, 27%) 0%, hsl(190, 53%, 15%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(192, 35%, 30%) 0%, hsl(192, 35%, 27%) 100%);
+    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(31, 60%, 70%, 0.2) 0%, transparent 50%);
 
     /* Shadows */
-    --shadow-glow: 0 0 40px hsl(16, 100%, 60%, 0.3);
-    --shadow-card: 0 4px 20px hsl(0, 0%, 0%, 0.4);
-    --shadow-elevated: 0 8px 40px hsl(0, 0%, 0%, 0.6);
+    --shadow-glow: 0 0 40px hsl(31, 60%, 70%, 0.3);
+    --shadow-card: 0 4px 20px hsl(190, 53%, 10%, 0.5);
+    --shadow-elevated: 0 8px 40px hsl(190, 53%, 10%, 0.7);
 
     /* Glass effect */
-    --glass-bg: hsl(240, 10%, 10%, 0.6);
-    --glass-border: hsl(240, 6%, 25%, 0.4);
+    --glass-bg: hsl(192, 35%, 27%, 0.7);
+    --glass-border: hsl(31, 60%, 70%, 0.2);
 
-    --sidebar-background: 240 10% 6%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 16 100% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 6% 12%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 240 6% 20%;
-    --sidebar-ring: 16 100% 60%;
+    --sidebar-background: 192 35% 27%;
+    --sidebar-foreground: 31 60% 90%;
+    --sidebar-primary: 31 60% 70%;
+    --sidebar-primary-foreground: 190 53% 15%;
+    --sidebar-accent: 190 40% 22%;
+    --sidebar-accent-foreground: 31 60% 90%;
+    --sidebar-border: 192 30% 35%;
+    --sidebar-ring: 31 60% 70%;
   }
 
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
+    --background: 190 53% 15%;
+    --foreground: 31 60% 90%;
   }
 }
 
