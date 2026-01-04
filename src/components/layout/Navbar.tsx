@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Calendar, User, LogOut, LayoutDashboard, Ticket, Menu, X, History, DollarSign, CalendarDays } from 'lucide-react';
+import { Calendar, LogOut, LayoutDashboard, Ticket, Menu, X, History, DollarSign, CalendarDays } from 'lucide-react';
 import { useState } from 'react';
 
 const Navbar = () => {
@@ -29,27 +29,34 @@ const Navbar = () => {
           { href: '/about', label: 'About' },
         ]
       : [
-          { href: '/events', label: 'Events' },
+          { href: '/events', label: 'Discover Events' },
           { href: '/my-tickets', label: 'My Tickets' },
           { href: '/about', label: 'About' },
         ]
     : [
-        { href: '/events', label: 'Events' },
         { href: '/about', label: 'About' },
       ];
 
   const attendeeMenuItems = [
+    { href: '/events', label: 'Discover Events', icon: Ticket },
     { href: '/my-tickets', label: 'My Tickets', icon: Ticket },
     { href: '/history', label: 'History', icon: History },
   ];
 
   const organizerMenuItems = [
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/dashboard', label: 'Your Profits', icon: DollarSign },
     { href: '/create-event', label: 'Create Event', icon: CalendarDays },
+    { href: '/dashboard', label: 'Your Profits', icon: DollarSign },
   ];
 
   const menuItems = isOrganizer ? organizerMenuItems : attendeeMenuItems;
+
+  // Determine home link based on role
+  const homeLink = isAuthenticated 
+    ? isOrganizer 
+      ? '/dashboard' 
+      : '/events'
+    : '/';
 
   return (
     <motion.header
@@ -63,11 +70,16 @@ const Navbar = () => {
       }}
     >
       <nav className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
+        <Link to={homeLink} className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center">
             <Calendar className="w-5 h-5 text-primary-foreground" />
           </div>
           <span className="text-xl font-display font-bold text-foreground">EventHub</span>
+          {isAuthenticated && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary font-medium">
+              {isOrganizer ? 'Organizer' : 'Attendee'}
+            </span>
+          )}
         </Link>
 
         {/* Desktop Navigation */}
@@ -122,14 +134,9 @@ const Navbar = () => {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <>
-              <Button variant="ghost" size="sm" asChild>
-                <Link to="/attendee-login">Sign In</Link>
-              </Button>
-              <Button variant="gradient" size="sm" asChild>
-                <Link to="/attendee-login">Book Events</Link>
-              </Button>
-            </>
+            <Button variant="gradient" size="sm" asChild>
+              <Link to="/attendee-login">Sign In</Link>
+            </Button>
           )}
         </div>
 
@@ -194,14 +201,9 @@ const Navbar = () => {
                 </button>
               </>
             ) : (
-              <div className="flex flex-col gap-2">
-                <Button variant="ghost" size="sm" asChild className="justify-start">
-                  <Link to="/attendee-login" onClick={() => setMobileMenuOpen(false)}>Sign In</Link>
-                </Button>
-                <Button variant="gradient" size="sm" asChild className="justify-start">
-                  <Link to="/attendee-login" onClick={() => setMobileMenuOpen(false)}>Book Events</Link>
-                </Button>
-              </div>
+              <Button variant="gradient" size="sm" asChild className="justify-start">
+                <Link to="/attendee-login" onClick={() => setMobileMenuOpen(false)}>Sign In</Link>
+              </Button>
             )}
           </div>
         </motion.div>
