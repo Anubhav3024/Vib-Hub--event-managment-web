@@ -45,16 +45,14 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center">
-                <Calendar className="w-5 h-5 text-primary-foreground" />
-              </div>
+              <img src="/favicon.png" alt="Vibe Hub" className="w-10 h-10 object-contain" />
               <span className="text-xl font-display font-bold">
-                <span className="text-white">Event</span>
+                <span className="text-white">Vibe </span>
                 <span className="text-primary">Hub</span>
               </span>
             </Link>
             <p className="text-muted-foreground text-sm mb-6 max-w-sm">
-              Discover and create unforgettable events. Your gateway to amazing experiences and seamless event management.
+              Book the vibe. Host the moment. Your gateway to amazing experiences and seamless event management.
             </p>
             <div className="flex gap-4">
               {socialLinks.map((social, index) => (
@@ -113,7 +111,7 @@ const Footer = () => {
 
         <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2026 EventHub. All rights reserved.
+            © 2026 Vibe Hub. All rights reserved.
           </p>
           <p className="text-sm text-muted-foreground">
             Made with ❤️ for event creators
