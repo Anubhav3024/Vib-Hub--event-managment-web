@@ -13,6 +13,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AttendeeLogin from "./pages/AttendeeLogin";
 import OrganizerLogin from "./pages/OrganizerLogin";
+import OrganizerLanding from "./pages/OrganizerLanding";
 import Dashboard from "./pages/Dashboard";
 import CreateEvent from "./pages/CreateEvent";
 import MyTickets from "./pages/MyTickets";
@@ -40,6 +41,7 @@ const App = () => (
                 <Route path="/register" element={<Register />} />
                 <Route path="/attendee-login" element={<AttendeeLogin />} />
                 <Route path="/organizer-login" element={<OrganizerLogin />} />
+                <Route path="/for-organizers" element={<OrganizerLanding />} />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/create-event" element={<CreateEvent />} />
                 <Route path="/my-tickets" element={<MyTickets />} />

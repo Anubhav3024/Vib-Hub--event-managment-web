@@ -6,9 +6,9 @@ const Footer = () => {
   const footerLinks = {
     product: [
       { label: 'Browse Events', href: '/events' },
-      { label: 'Create Event', href: '/create-event' },
-      { label: 'Pricing', href: '#' },
-      { label: 'Features', href: '#' },
+      { label: 'For Organizers', href: '/for-organizers' },
+      { label: 'Pricing', href: '/for-organizers#pricing' },
+      { label: 'Features', href: '/for-organizers#features' },
     ],
     company: [
       { label: 'About Us', href: '/about' },
